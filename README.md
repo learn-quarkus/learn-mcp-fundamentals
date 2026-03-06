@@ -87,6 +87,20 @@ curl "http://localhost:8088/booking/chat?message=What+is+the+weather+in+London+a
 
 **Note**: Replace `8088` with the actual port shown in your mcp-client terminal output.
 
+## Inspecting MCP Tools
+
+You can use the MCP Inspector to view and interact with the tools exposed by the MCP server:
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+In the inspector UI, configure the connection:
+- **Transport Type**: Streamable HTTP
+- **URL**: http://localhost:8089/mcp
+
+This will allow you to browse the available tools, view their schemas, and test them directly.
+
 ## How It Works
 
 1. The **mcp-server** exposes the `WeatherTools` class methods as MCP tools using LangChain4j's `@Tool` annotation
