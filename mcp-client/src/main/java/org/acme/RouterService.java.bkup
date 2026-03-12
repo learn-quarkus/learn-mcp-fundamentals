@@ -21,7 +21,8 @@ public class RouterService {
         RequestCategory requestCategory = categoryRouter.classify(request);
         Log.infof("Detected request category: %s", requestCategory);
         return switch (requestCategory) {
-            case BOOKING -> customerSupportAgent::chat;
+            case BOOKING  -> customerSupportAgent::handleBookingRequest;
+            case WEATHER  -> customerSupportAgent::handleWeatherRequest;
             default -> ignore -> "I cannot find an appropriate category for this request.";
         };
     }
