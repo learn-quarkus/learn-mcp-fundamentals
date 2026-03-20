@@ -1,4 +1,4 @@
-package org.acme;
+package org.acme.tools;
 
 import java.util.logging.Logger;
 

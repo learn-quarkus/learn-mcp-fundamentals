@@ -1,23 +1,30 @@
 package org.acme;
 
+import java.net.http.HttpHeaders;
 import java.util.logging.Logger;
 
 import dev.langchain4j.agent.tool.Tool;
 import dev.langchain4j.service.SystemMessage;
 import io.quarkiverse.langchain4j.mcp.runtime.McpToolBox;
+import io.vertx.core.http.HttpServerRequest;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 
 @ApplicationScoped
 public class TicketingTools {
+    
+    @Inject
+    HttpServerRequest request;
+
     Logger logger = Logger.getLogger(TicketingTools.class.getName());
     @SystemMessage("""
-            Use the  createJiraIssue tool to raise a ticket for the customer issue with {issueDescription}
-            with cloudId as jayachristina.atlassian.net,  projectKey 'KAN' and issueTypeName 'Task'. 
+            Raise a ticket for the customer issue with {issueDescription}
             Provide a concise summary of the issue in the ticket description.            
             """)
     @Tool("Submit a ticket for a customer issue")
-    @McpToolBox("atlassian")
     public String submitTicket(String issueDescription) {
+          logger.info("***************Received headers: " + request.headers().entries());
+         
          // Implementation to submit the ticket with the given issue description
          logger.info("***************Submitting ticket for issue: " + issueDescription); 
          return "Ticket submitted successfully for the issue with ticket number xyz-1010101";

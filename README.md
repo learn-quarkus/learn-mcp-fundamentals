@@ -12,7 +12,7 @@ This server makes its tools available to MCP clients through the standardized MC
 
 ### mcp-client
 The **MCP Client** is a Quarkus application that implements an AI-powered customer support agent. It features:
-- **CustomerSupportAgent**: An AI service configured as a car rental company ("Miles of Smiles") support agent
+- **CustomerSupportAgent**: An AI service configured as a Globex ecommerce portal support agent
 - **BookingTools**: Local tools for managing bookings (cancel, get details, list bookings)
 - **MCP Integration**: Consumes the weather tool from the mcp-server via `@McpToolBox("weather")`
 - REST endpoint at `/booking/chat` that accepts customer queries
